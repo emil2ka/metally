@@ -1,0 +1,256 @@
+:root {
+  --ink: #2B2140;
+  --cream: #FFF8EE;
+  --y: #FFC83D;
+  --pink: #FF4F9A;
+  --orange: #FF6B3D;
+  --blue: #5A7BD8;
+  --font: 'Nunito Variable', 'Nunito', ui-rounded, system-ui, sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; overflow: hidden; }
+body {
+  font-family: var(--font);
+  color: var(--ink);
+  background: radial-gradient(70% 70% at 55% 50%, #DDF5FF 0%, #A6DEF7 50%, #72C2EA 100%);
+  -webkit-font-smoothing: antialiased;
+}
+button { font: inherit; color: inherit; cursor: pointer; }
+#c { position: fixed; inset: 0; width: 100%; height: 100%; display: block; outline: none; opacity: 0; transition: opacity .8s ease; touch-action: none; }
+body.ready #c { opacity: 1; }
+#ui { position: fixed; inset: 0; pointer-events: none; }
+#ui > *:not(#badges):not(.tip):not(.intro):not(.bubble) { pointer-events: auto; }
+[hidden] { display: none !important; }
+
+.card {
+  background: var(--cream); border: 3px solid var(--ink); border-radius: 22px; box-shadow: 0 5px 0 var(--ink);
+}
+
+/* ---------- заголовок в «дыре» таблицы ---------- */
+.intro {
+  position: absolute; left: 0; top: 0; transform-origin: 0 0;
+  display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: .28em;
+  padding: 0 .3em; transition: opacity .5s ease;
+}
+.intro .tag {
+  font-weight: 900; font-size: .34em; letter-spacing: .1em; text-transform: uppercase;
+  background: var(--cream); border: .08em solid var(--ink); border-radius: 999px; padding: .3em .9em; box-shadow: 0 .12em 0 var(--ink);
+  transform: rotate(-2deg);
+}
+.intro h1 {
+  font-weight: 1000; font-size: 1em; line-height: 1; white-space: nowrap; color: var(--cream);
+  -webkit-text-stroke: .12em var(--ink); paint-order: stroke fill; text-shadow: 0 .08em 0 var(--ink);
+}
+.intro h1 em { font-style: normal; color: var(--y); }
+.intro p { font-weight: 800; font-size: .34em; line-height: 1.35; max-width: 34em; }
+body.away .intro, body.away .legend, body.away #badges { opacity: 0; pointer-events: none !important; }
+
+/* ---------- подпись автора, как в «Клеточном городке» ---------- */
+.author {
+  position: absolute; top: 20px; left: clamp(20px, 5vw, 76px); margin: 0;
+  display: inline-flex; align-items: center; gap: 9px;
+  background: var(--cream); border: 3px solid var(--ink); border-radius: 999px;
+  padding: 5px 16px 5px 6px; box-shadow: 0 4px 0 var(--ink); font-weight: 900; font-size: 17px;
+  transition: transform .7s cubic-bezier(.7, 0, .2, 1), opacity .5s ease;
+}
+.author span {
+  background: var(--pink); color: #fff; border-radius: 999px; padding: 2px 9px;
+  font-size: 11px; letter-spacing: .1em; text-transform: uppercase;
+}
+body.away .author { transform: translateY(-160%); opacity: 0; pointer-events: none; }
+
+/* ---------- подписи семейств ---------- */
+.legend {
+  position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%);
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; max-width: calc(100vw - 32px);
+  transition: opacity .5s ease;
+}
+.legend span {
+  display: inline-flex; align-items: center; gap: 6px; font-weight: 800; font-size: 12.5px;
+  background: rgba(255, 248, 238, .85); border: 2px solid var(--ink); border-radius: 999px; padding: 3px 10px 3px 4px;
+}
+.legend i { width: 15px; height: 15px; border-radius: 50%; background: var(--c); border: 2px solid var(--ink); }
+
+/* ---------- стрелки над комнатами ---------- */
+#badges { position: absolute; inset: 0; pointer-events: none; transition: opacity .5s ease; }
+.badge {
+  position: absolute; left: -15px; top: -15px; width: 30px; height: 30px; border-radius: 50%;
+  background: var(--y); border: 3px solid var(--ink); box-shadow: 0 3px 0 var(--ink);
+  display: grid; place-items: center; pointer-events: auto; transition: opacity .3s;
+}
+.badge i { font-style: normal; font-weight: 1000; font-size: 15px; animation: nudge 1.1s ease-in-out infinite; }
+@keyframes nudge { 50% { transform: translateX(3px); } }
+
+/* ---------- подсказка у курсора ---------- */
+.tip {
+  position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: 8px; white-space: nowrap;
+  background: var(--cream); border: 3px solid var(--ink); border-radius: 14px; box-shadow: 0 4px 0 var(--ink);
+  padding: 5px 12px 5px 5px; font-weight: 900; font-size: 15px;
+}
+.tip b { display: grid; place-items: center; min-width: 30px; height: 28px; padding: 0 5px; border-radius: 9px; background: var(--ink); color: var(--cream); font-size: 13px; }
+.tip small { font-weight: 700; font-size: 12.5px; opacity: .65; }
+.tip em { font-style: normal; font-size: 13px; font-weight: 900; background: var(--y); border: 2px solid var(--ink); border-radius: 999px; padding: 1px 9px; }
+
+/* ---------- кнопки ---------- */
+.cta {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: var(--orange); color: #fff; font-weight: 1000; font-size: 18px;
+  border: 3px solid var(--ink); border-radius: 16px; padding: 11px 20px; box-shadow: 0 5px 0 var(--ink);
+  text-shadow: 0 2px 0 rgba(43, 33, 64, .3); transition: transform .12s, box-shadow .12s;
+}
+.cta.small { font-size: 16px; padding: 9px 16px; }
+.cta:hover { transform: translateY(-2px); box-shadow: 0 7px 0 var(--ink); }
+.cta:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--ink); }
+.cta:disabled { opacity: .6; pointer-events: none; }
+.ghost {
+  background: var(--cream); border: 3px solid var(--ink); border-radius: 16px; padding: 8px 14px; font-weight: 900; font-size: 15px;
+  box-shadow: 0 4px 0 var(--ink);
+}
+.ghost:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--ink); }
+.acts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+
+/* ---------- панель в комнате ---------- */
+.exit {
+  position: absolute; top: 18px; left: 18px; z-index: 2;
+  background: var(--cream); border: 3px solid var(--ink); border-radius: 999px; box-shadow: 0 4px 0 var(--ink);
+  padding: 7px 16px; font-weight: 1000; font-size: 15px;
+}
+.exit:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--ink); }
+.panel {
+  position: absolute; left: 18px; top: 70px; bottom: 18px; width: min(400px, calc(100vw - 36px));
+  display: flex; flex-direction: column; overflow: hidden; animation: slide .55s cubic-bezier(.3, 1.4, .5, 1);
+}
+@keyframes slide { from { transform: translateX(-110%); } }
+.ptabs { display: flex; gap: 6px; padding: 12px 12px 10px; border-bottom: 3px solid var(--ink); background: #FFEFD6; }
+.ptabs button {
+  flex: 1; font-weight: 900; font-size: 14px; padding: 7px 4px; border-radius: 12px;
+  background: var(--cream); border: 2.5px solid var(--ink);
+}
+.ptabs button.on { background: var(--y); box-shadow: 0 3px 0 var(--ink); transform: translateY(-2px); }
+.pbody { padding: 16px 18px 22px; overflow-y: auto; font-size: 15.5px; line-height: 1.5; font-weight: 600; }
+.pbody > * + * { margin-top: 12px; }
+.kick { font-weight: 900; font-size: 12.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--blue); }
+.pbody h2 { margin-top: 2px !important; font-weight: 1000; font-size: 30px; line-height: 1.05; }
+.pbody h2 span { font-size: 17px; font-weight: 800; opacity: .55; margin-left: 4px; }
+.pbody b { font-weight: 900; }
+.stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.stats div { background: #fff; border: 2.5px solid var(--ink); border-radius: 14px; padding: 7px 10px; display: flex; flex-direction: column; }
+.stats div.wide { grid-column: span 2; background: #E5EEFF; }
+.stats b { font-size: 18px; line-height: 1.2; }
+.stats span { font-size: 12px; font-weight: 700; opacity: .65; line-height: 1.25; }
+.rec { display: flex; gap: 10px; align-items: flex-start; background: var(--y); border: 2.5px solid var(--ink); border-radius: 14px; padding: 9px 12px; font-size: 14.5px; }
+.rec i { font-style: normal; font-size: 20px; line-height: 1.1; }
+.facts { list-style: none; display: grid; gap: 8px; }
+.facts li { position: relative; padding-left: 22px; font-size: 14.5px; }
+.facts li::before { content: ''; position: absolute; left: 3px; top: .45em; width: 10px; height: 10px; border-radius: 50%; background: var(--pink); border: 2px solid var(--ink); }
+.facts em { font-style: italic; }
+.eq {
+  font-weight: 1000; font-size: 22px; text-align: center; background: #fff; border: 2.5px dashed var(--ink); border-radius: 14px; padding: 8px;
+}
+.verdict { border: 2.5px solid var(--ink); border-radius: 14px; padding: 10px 12px; font-size: 14.5px; animation: rise2 .4s cubic-bezier(.3, 1.6, .5, 1); }
+.verdict.yes { background: #C9F2D9; }
+.verdict.no { background: #FFE0D2; }
+.verdict .eq { font-size: 16px; margin-bottom: 8px; }
+@keyframes rise2 { from { transform: translateY(10px); opacity: 0; } }
+.nums { display: grid; gap: 8px; }
+.nums div { display: flex; gap: 10px; align-items: baseline; }
+.nums b { flex: none; min-width: 92px; font-size: 19px; color: var(--blue); }
+.nums span { font-size: 13.5px; }
+.sum { background: #E5EEFF; border-radius: 14px; padding: 10px 12px; font-size: 14.5px; border: 2.5px solid var(--ink); }
+.note { font-size: 12.5px; opacity: .65; }
+.race { list-style: none; display: grid; gap: 7px; }
+.race li {
+  position: relative; display: flex; align-items: center; gap: 10px; padding: 6px 12px 6px 6px; border: 2.5px solid var(--ink); border-radius: 14px; overflow: hidden;
+  background: #fff; animation: rise2 .4s cubic-bezier(.3, 1.6, .5, 1) backwards;
+}
+.race li::before { content: ''; position: absolute; inset: 0 auto 0 0; width: var(--w); background: #FFF1C9; z-index: 0; animation: grow 1s ease-out backwards .2s; }
+@keyframes grow { from { width: 0; } }
+.race li > * { position: relative; }
+.race li:nth-child(2) { animation-delay: .12s; } .race li:nth-child(3) { animation-delay: .24s; } .race li:nth-child(4) { animation-delay: .36s; }
+.race i { font-style: normal; display: grid; place-items: center; width: 34px; height: 28px; border-radius: 9px; background: var(--c); border: 2px solid var(--ink); font-weight: 1000; font-size: 14px; }
+.race span { flex: 1; font-weight: 800; }
+.race b { font-size: 18px; }
+
+/* ---------- выбор вариантов, состав сплава, ползунок ---------- */
+.chips { display: flex; flex-wrap: wrap; gap: 7px; }
+.chips button {
+  font-weight: 900; font-size: 14px; padding: 7px 12px; border-radius: 12px;
+  background: #fff; border: 2.5px solid var(--ink); box-shadow: 0 3px 0 var(--ink); transition: transform .12s, box-shadow .12s;
+}
+.chips button:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); }
+.chips button.on { background: var(--y); }
+.mix { display: flex; height: 38px; border: 2.5px solid var(--ink); border-radius: 12px; overflow: hidden; }
+.mix i {
+  width: var(--w); background: var(--c); display: grid; place-items: center; font-style: normal; min-width: 0;
+  border-right: 2px solid var(--ink); animation: grow .7s ease-out backwards;
+}
+.mix i:last-child { border-right: 0; }
+.mix b { font-size: 12.5px; white-space: nowrap; overflow: hidden; }
+.range { display: flex; align-items: center; gap: 12px; }
+.range b { flex: none; min-width: 86px; text-align: right; font-size: 20px; }
+.range input { flex: 1; appearance: none; -webkit-appearance: none; height: 14px; border-radius: 999px; border: 2.5px solid var(--ink);
+  background: linear-gradient(90deg, #7FD1FF, #FFE27A 40%, #FF7A2E); }
+.range input::-webkit-slider-thumb { -webkit-appearance: none; width: 28px; height: 28px; border-radius: 50%; background: var(--cream); border: 3px solid var(--ink); box-shadow: 0 3px 0 var(--ink); cursor: grab; }
+.range input::-moz-range-thumb { width: 24px; height: 24px; border-radius: 50%; background: var(--cream); border: 3px solid var(--ink); cursor: grab; }
+
+/* ---------- реплика жителя ---------- */
+.bubble {
+  position: absolute; left: 0; top: 0; max-width: 260px; margin: -10px 0 0 0;
+  background: #fff; border: 3px solid var(--ink); border-radius: 18px; box-shadow: 0 4px 0 var(--ink);
+  padding: 8px 13px; font-weight: 900; font-size: 15px; line-height: 1.3;
+  translate: -50% -100%;
+}
+.bubble::after {
+  content: ''; position: absolute; left: 50%; bottom: -10px; width: 14px; height: 14px; background: #fff;
+  border-right: 3px solid var(--ink); border-bottom: 3px solid var(--ink); transform: translateX(-50%) rotate(45deg);
+}
+.bubble.pop { animation: pop .4s cubic-bezier(.3, 1.8, .5, 1); }
+@keyframes pop { from { scale: .6; opacity: 0; } }
+
+/* ---------- подсказка «листай» ---------- */
+.swipe { display: none; }
+
+/* ---------- телефон стоя ---------- */
+body.portrait .author { top: 12px; left: 16px; font-size: 13px; padding: 3px 11px 3px 4px; box-shadow: 0 3px 0 var(--ink); }
+body.portrait .intro {
+  left: 16px; top: 54px; right: 16px; width: auto; height: auto; transform: none;
+  font-size: clamp(24px, 7.3vw, 40px); gap: .22em;
+}
+body.portrait .intro .tag { font-size: 12px; }
+body.portrait .intro p { font-size: 14px; max-width: none; }
+body.portrait .legend { display: none; }
+body.portrait .swipe {
+  display: block; position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%); white-space: nowrap;
+  background: var(--cream); border: 3px solid var(--ink); border-radius: 999px; box-shadow: 0 3px 0 var(--ink);
+  padding: 6px 16px; font-weight: 900; font-size: 14px; pointer-events: none; transition: opacity .5s ease;
+}
+body.portrait .swipe i { font-style: normal; display: inline-block; animation: nudge 1.1s ease-in-out infinite; }
+body.portrait.away .swipe { opacity: 0; }
+body.portrait .exit { top: 12px; left: 12px; font-size: 14px; padding: 6px 13px; }
+body.portrait .panel {
+  left: 8px; right: 8px; bottom: 8px; top: auto; width: auto; height: 50vh; height: 50dvh;
+  animation: slideUp .55s cubic-bezier(.3, 1.3, .5, 1);
+}
+@keyframes slideUp { from { transform: translateY(110%); } }
+body.portrait .ptabs { padding: 8px 8px 7px; gap: 5px; }
+body.portrait .ptabs button { font-size: 12.5px; padding: 6px 2px; line-height: 1.1; }
+body.portrait .pbody { padding: 12px 14px 18px; font-size: 14.5px; }
+body.portrait .pbody h2 { font-size: 24px; }
+body.portrait .bubble { max-width: 200px; font-size: 13.5px; }
+
+/* ---------- телефон лёжа и низкие экраны ---------- */
+@media (max-height: 520px) {
+  .author { top: 8px; font-size: 13px; padding: 3px 11px 3px 4px; box-shadow: 0 3px 0 var(--ink); }
+  .legend { display: none; }
+  .exit { top: 8px; left: 10px; font-size: 13px; padding: 5px 12px; }
+  .panel { top: 48px; bottom: 8px; left: 8px; width: min(340px, 44vw); }
+  .ptabs { padding: 7px 7px 6px; gap: 4px; }
+  .ptabs button { font-size: 12px; padding: 5px 2px; }
+  .pbody { padding: 10px 12px 14px; font-size: 13.5px; }
+  .pbody h2 { font-size: 21px; }
+  .stats b { font-size: 15px; }
+  .bubble { max-width: 200px; font-size: 13px; }
+  .badge { width: 22px; height: 22px; left: -11px; top: -11px; border-width: 2px; }
+  .badge i { font-size: 11px; }
+}
+.intro.tiny .tag, .intro.tiny p { display: none; }
