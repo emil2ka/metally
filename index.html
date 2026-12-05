@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Мастерская металлов · общие свойства металлов и сплавов</title>
+<meta name="description" content="Интерактивная 3D-таблица металлов: нажми на кубик и зайди внутрь комнаты металла">
+  <script type="module" crossorigin src="./assets/index-B8akgtyk.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-53V4ZxeA.css">
+</head>
+<body>
+<canvas id="c" tabindex="-1"></canvas>
+
+<div id="ui">
+  <section class="intro" id="intro">
+    <span class="tag">Химия · 1 курс</span>
+    <h1>Мастерская <em>металлов</em></h1>
+    <p>94 из 118 элементов — металлы. Кубики со стеклом — комнаты: нажми и заходи внутрь.</p>
+  </section>
+
+  <div class="legend" id="legend"></div>
+  <div class="swipe"><i>←</i> листай таблицу <i>→</i></div>
+  <div id="badges"></div>
+  <div class="tip" id="tip" hidden></div>
+
+  <button class="exit" id="exit" hidden>← К таблице</button>
+  <section class="panel card" id="panel" hidden>
+    <nav class="ptabs" id="ptabs"></nav>
+    <div class="pbody" id="pbody"></div>
+  </section>
+  <div class="bubble" id="bubble" hidden></div>
+</div>
+
+</body>
+</html>
